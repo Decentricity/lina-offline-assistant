@@ -1,0 +1,15 @@
+[Unit]
+Description=Lina Companion AI
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/companion-ai
+ExecStart=%h/companion-ai/.venv/bin/python -m companion_ai.cli run --plain
+Restart=on-failure
+RestartSec=5
+Environment=PATH=%h/companion-ai/.venv/bin:/usr/local/bin:/usr/bin
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

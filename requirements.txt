@@ -1,0 +1,11 @@
+faster-whisper
+openwakeword
+chromadb
+piper-tts
+httpx
+tomli
+pyaudio
+webrtcvad
+numpy
+onnxruntime-gpu
+textual

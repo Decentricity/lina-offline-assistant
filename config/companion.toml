@@ -1,0 +1,30 @@
+[audio]
+device = "plughw:CARD=Mini,DEV=0"
+sample_rate = 16000
+frame_duration_ms = 30  # WebRTC VAD frame size
+
+[wakeword]
+phrases = ["lina", "hey lina"]
+threshold = 0.7
+cooldown_seconds = 2.0
+model_path = "~/.local/share/companion-ai/wake-models/lina.onnx"
+
+[stt]
+model_size = "base"  # tiny, base, small, medium, large-v3
+device = "cpu"       # GPU reserved for LLM; i9-13900KF handles whisper-base in ~1s
+compute_type = "int8"
+
+[llm]
+model = "gemma3:12b"
+embedding_model = "nomic-embed-text"
+ollama_url = "http://localhost:11434"
+rolling_window = 12
+
+[memory]
+db_path = "~/.local/share/companion-ai/chroma"
+top_k = 5
+
+[tts]
+voice = "en_US-lessac-medium"
+speaking_rate = 1.0
+volume = 1.0

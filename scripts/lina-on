@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Start the Lina Offline Assistant (TUI when run in a terminal)
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# Allow install into ~/bin: resolve repo via LINA_ROOT or sibling of this script copy
+if [[ -n "${LINA_ROOT:-}" ]]; then
+  ROOT="$LINA_ROOT"
+elif [[ ! -f "$ROOT/companion_ai/cli.py" ]]; then
+  ROOT="${HOME}/companion-ai"
+fi
+cd "$ROOT"
+# shellcheck disable=SC1091
+source "$ROOT/.venv/bin/activate"
+exec python3 -m companion_ai.cli run "$@"

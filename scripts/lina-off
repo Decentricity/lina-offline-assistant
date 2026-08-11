@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Stop the Lina Offline Assistant
+pkill -f "companion_ai.cli run" && echo "Lina stopped." || echo "Lina is not running."
